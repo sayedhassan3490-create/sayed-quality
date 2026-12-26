@@ -49,9 +49,9 @@
       display: grid; grid-template-columns: repeat(2, 1fr);
       gap: 8px; margin-bottom: 14px;
     }
-    .devices { display: flex; gap: 8px; margin-bottom: 14px; }
+    .devices, .smooth-row { display: flex; gap: 8px; margin-bottom: 14px; }
     .opt-btn {
-      flex: 1; padding: 10px 8px; background: #0d0d10;
+      flex: 1; padding: 10px 6px; background: #0d0d10;
       border: 1px solid #2e2e3a; color: #9ca3af;
       border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 12px;
     }
@@ -61,10 +61,10 @@
     }
     .upload-box {
       border: 2px dashed #3f3f4e; border-radius: 16px;
-      padding: 22px 16px; margin: 12px 0; cursor: pointer; background: #111116;
+      padding: 20px 16px; margin: 12px 0; cursor: pointer; background: #111116;
     }
     .upload-box:hover { border-color: #be123c; }
-    video { width: 100%; border-radius: 12px; margin-top: 10px; background: #000; max-height: 280px; }
+    video { width: 100%; border-radius: 12px; margin-top: 8px; background: #000; max-height: 270px; }
     .status { font-size: 13px; color: #34d399; margin-top: 10px; line-height: 1.5; }
   </style>
 </head>
@@ -91,7 +91,7 @@
     <p id="errorMsg" style="color:#f43f5e; font-size:12px; margin-top:10px;"></p>
   </div>
 
-  <!-- شاشة تحسين الجودة -->
+  <!-- شاشة تحسين الجودة والسلاسة -->
   <div class="container hidden" id="appScreen">
     <div class="logo">✦ SAYED <span>QUALITY</span> ✦</div>
     <div class="subtitle" id="welcomeUser">أهلاً بك</div>
@@ -104,12 +104,12 @@
 
     <div class="upload-box" onclick="document.getElementById('videoFile').click()">
       <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">اختر الفيديو من جوالك</div>
-      <div style="font-size:11px; color:#9ca3af;">MP4 أو MOV • فلاتر ألعاب وحفظ مباشر</div>
+      <div style="font-size:11px; color:#9ca3af;">MP4 أو MOV • جودة 4K وسلاسة 60 FPS</div>
       <input type="file" id="videoFile" accept="video/*" class="hidden" onchange="loadVideo(event)" />
     </div>
 
     <div id="editorSection" class="hidden">
-      <label style="text-align:right; margin-top:10px;">اختر فلتر الجودة:</label>
+      <label style="text-align:right; margin-top:8px;">1. اختر فلتر الجودة:</label>
       <div class="grid-btns" id="filterGroup">
         <button class="opt-btn active" onclick="applyFilter(this, 'contrast(1.25) saturate(1.45) brightness(1.06)')">🎮 ألوان ببجي 4K</button>
         <button class="opt-btn" onclick="applyFilter(this, 'contrast(1.22) saturate(1.28) brightness(1.04)')">🔥 HDR فائق الوضوح</button>
@@ -117,11 +117,18 @@
         <button class="opt-btn" onclick="applyFilter(this, 'contrast(1.32) saturate(1.10) brightness(0.98)')">🎬 تباين سينمائي</button>
       </div>
 
+      <label style="text-align:right;">2. ملف السلاسة والإطارات (Smoothness):</label>
+      <div class="smooth-row" id="smoothGroup">
+        <button class="opt-btn active" onclick="applySmooth(this, 60, 1.0, false)">⚡ سلاسة 60 FPS</button>
+        <button class="opt-btn" onclick="applySmooth(this, 60, 0.75, true)">🌊 حركة ناعمة (Slow)</button>
+        <button class="opt-btn" onclick="applySmooth(this, 60, 1.25, false)">🚀 سرعة 1.25x</button>
+      </div>
+
       <video id="previewVideo" controls playsinline></video>
 
       <button class="btn btn-outline" id="compareBtn" onpointerdown="showOriginal(true)" onpointerup="showOriginal(false)" onpointerleave="showOriginal(false)">👁️ اضغط مطولاً لمشاهدة الفيديو الأصلي (قبل)</button>
 
-      <button id="exportBtn" class="btn btn-green" onclick="exportVideo()">معالجة وحفظ الفيديو على الجوال ⬇️</button>
+      <button id="exportBtn" class="btn btn-green" onclick="exportVideo()">معالجة وحفظ الفيديو بالـ 60 FPS ⬇️</button>
       <a id="downloadLink" class="btn" style="display:none; text-decoration:none; background:#2563eb;">اضغط هنا لتحميل الفيديو الجاهز ✅</a>
       <div class="status" id="statusText"></div>
     </div>
@@ -130,7 +137,6 @@
   <canvas id="processCanvas" class="hidden"></canvas>
 
   <script>
-    // قائمة الأكواد (أضف أو احذف أي كود تريده هنا)
     const VALID_CODES = [
       "SQ-2026-VIP",
       "SAYED-100",
@@ -139,6 +145,9 @@
     ];
 
     let currentFilter = "contrast(1.25) saturate(1.45) brightness(1.06)";
+    let targetFPS = 60;
+    let playbackRate = 1.0;
+    let motionBlur = false;
 
     let hwid = localStorage.getItem("sq_hwid");
     if (!hwid) {
@@ -177,9 +186,20 @@
       document.getElementById("statusText").innerText = "تم تطبيق الفلتر ✨";
     }
 
+    function applySmooth(btn, fps, speed, blurEffect) {
+      selectGroup(btn, "#smoothGroup");
+      targetFPS = fps;
+      playbackRate = speed;
+      motionBlur = blurEffect;
+      const video = document.getElementById("previewVideo");
+      video.playbackRate = playbackRate;
+      document.getElementById("statusText").innerText = "تم ضبط السلاسة: " + btn.innerText + " ⚡";
+    }
+
     function showOriginal(isOriginal) {
       const video = document.getElementById("previewVideo");
       video.style.filter = isOriginal ? "none" : currentFilter;
+      video.playbackRate = isOriginal ? 1.0 : playbackRate;
     }
 
     function loadVideo(event) {
@@ -188,9 +208,10 @@
       const video = document.getElementById("previewVideo");
       video.src = URL.createObjectURL(file);
       video.style.filter = currentFilter;
+      video.playbackRate = playbackRate;
       document.getElementById("editorSection").classList.remove("hidden");
       document.getElementById("downloadLink").style.display = "none";
-      document.getElementById("statusText").innerText = "اختر الفلتر المناسب ثم اضغط على زر الحفظ بالأسفل";
+      document.getElementById("statusText").innerText = "اختر الفلتر وملف السلاسة ثم اضغط على زر الحفظ";
     }
 
     async function exportVideo() {
@@ -205,15 +226,16 @@
 
       exportBtn.disabled = true;
       downloadLink.style.display = "none";
-      statusText.innerText = "⏳ جاري معالجة الفيديو... انتظر حتى ينتهي تشغيل المقطع.";
 
       canvas.width = video.videoWidth || 720;
       canvas.height = video.videoHeight || 1280;
 
       video.currentTime = 0;
+      video.playbackRate = playbackRate;
       await video.play();
 
-      const canvasStream = canvas.captureStream(30);
+      // التقاط الفيديو بمعدل 60 إطار في الثانية مع جودة عالية
+      const canvasStream = canvas.captureStream(targetFPS);
       let combinedStream = canvasStream;
 
       try {
@@ -224,7 +246,12 @@
         }
       } catch (e) {}
 
-      const recorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm' });
+      let options = { mimeType: 'video/webm', videoBitsPerSecond: 8000000 };
+      if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+        options = { videoBitsPerSecond: 8000000 };
+      }
+
+      const recorder = new MediaRecorder(combinedStream, options);
       const chunks = [];
 
       recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
@@ -232,10 +259,10 @@
         const blob = new Blob(chunks, { type: 'video/webm' });
         const url = URL.createObjectURL(blob);
         downloadLink.href = url;
-        downloadLink.download = "SAYED_QUALITY_" + Date.now() + ".webm";
+        downloadLink.download = "SAYED_60FPS_" + Date.now() + ".webm";
         downloadLink.style.display = "block";
         exportBtn.disabled = false;
-        statusText.innerText = "✅ اكتملت المعالجة! اضغط على الزر الأزرق لحفظ الفيديو.";
+        statusText.innerText = "✅ اكتملت المعالجة بالـ 60 FPS! اضغط على الزر الأزرق لحفظ الفيديو.";
       };
 
       recorder.start();
@@ -245,7 +272,15 @@
           if (recorder.state === "recording") recorder.stop();
           return;
         }
+        const percent = Math.min(100, Math.round((video.currentTime / video.duration) * 100)) || 0;
+        statusText.innerText = "⏳ جاري المعالجة بالسلاسة الفائقة: " + percent + "%";
+
         ctx.filter = currentFilter;
+        if (motionBlur) {
+          ctx.globalAlpha = 0.85; // دمج ناعم للإطارات لزيادة السلاسة
+        } else {
+          ctx.globalAlpha = 1.0;
+        }
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
         requestAnimationFrame(drawFrame);
       }
