@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAYED QUALITY 8K ULTRA ✦</title>
+  <title>SAYED QUALITY 8K PRO ✦</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -70,29 +70,29 @@
 </head>
 <body>
 
-  <!-- فلاتر الحدة (Sharpen SVG Matrices) -->
+  <!-- مصفوفات حدة نظيفة ومتوازنة بدون سواد -->
   <svg style="position:absolute; width:0; height:0;" aria-hidden="true">
     <defs>
-      <!-- حدة 4K متوسطة -->
+      <!-- حدة 4K ناعمة -->
       <filter id="sharpen4k">
         <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="
-          0 -0.6 0
-         -0.6 3.4 -0.6
-          0 -0.6 0"/>
+          0 -0.25 0
+         -0.25 2.0 -0.25
+          0 -0.25 0"/>
       </filter>
-      <!-- حدة 8K فائقة الوضوح -->
+      <!-- حدة 8K نظيفة ومتناسقة -->
       <filter id="sharpen8k">
         <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="
-          -0.25 -1.1 -0.25
-          -1.1  6.4 -1.1
-          -0.25 -1.1 -0.25"/>
+          0 -0.45 0
+         -0.45 2.8 -0.45
+          0 -0.45 0"/>
       </filter>
     </defs>
   </svg>
 
   <!-- شاشة التفعيل -->
   <div class="container" id="loginScreen">
-    <div class="logo">✦ SAYED <span>8K ULTRA</span> ✦</div>
+    <div class="logo">✦ SAYED <span>8K PRO</span> ✦</div>
     <div class="subtitle">أدخل كود التفعيل للمتابعة</div>
 
     <div class="input-group">
@@ -111,9 +111,9 @@
     <p id="errorMsg" style="color:#f43f5e; font-size:12px; margin-top:10px;"></p>
   </div>
 
-  <!-- شاشة تحسين الجودة والحدة 8K -->
+  <!-- شاشة تحسين الجودة المتناسقة -->
   <div class="container hidden" id="appScreen">
-    <div class="logo">✦ SAYED <span>8K ULTRA</span> ✦</div>
+    <div class="logo">✦ SAYED <span>8K PRO</span> ✦</div>
     <div class="subtitle" id="welcomeUser">أهلاً بك</div>
 
     <div class="row-btns" id="deviceGroup">
@@ -124,24 +124,24 @@
 
     <div class="upload-box" onclick="document.getElementById('videoFile').click()">
       <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">اختر الفيديو من جوالك</div>
-      <div style="font-size:11px; color:#9ca3af;">MP4 أو MOV • حدة 8K فائقة وسلاسة 60 FPS</div>
+      <div style="font-size:11px; color:#9ca3af;">MP4 أو MOV • جودة 8K متناسقة وسلاسة 60 FPS</div>
       <input type="file" id="videoFile" accept="video/*" class="hidden" onchange="loadVideo(event)" />
     </div>
 
     <div id="editorSection" class="hidden">
       <label style="text-align:right;">1. قوة الشاربين والوضوح (Sharpen):</label>
       <div class="row-btns" id="sharpGroup">
-        <button class="opt-btn active" onclick="applySharp(this, 'url(#sharpen8k)', 1.35)">💎 حدة 8K خرافية</button>
-        <button class="opt-btn" onclick="applySharp(this, 'url(#sharpen4k)', 1.15)">✨ حدة 4K متوازنة</button>
+        <button class="opt-btn active" onclick="applySharp(this, 'url(#sharpen8k)', 1.35)">💎 حدة 8K نظيفة</button>
+        <button class="opt-btn" onclick="applySharp(this, 'url(#sharpen4k)', 1.15)">✨ حدة 4K ناعمة</button>
         <button class="opt-btn" onclick="applySharp(this, '', 1.0)">📷 بدون حدة</button>
       </div>
 
-      <label style="text-align:right;">2. فلتر الألوان والإضاءة:</label>
+      <label style="text-align:right;">2. توازن الألوان والإضاءة:</label>
       <div class="grid-btns" id="filterGroup">
-        <button class="opt-btn active" onclick="applyColor(this, 'contrast(1.26) saturate(1.48) brightness(1.06)')">🎮 ألوان ببجي 8K</button>
-        <button class="opt-btn" onclick="applyColor(this, 'contrast(1.24) saturate(1.30) brightness(1.05)')">🔥 HDR فائق الوضوح</button>
-        <button class="opt-btn" onclick="applyColor(this, 'contrast(1.16) saturate(1.18) brightness(1.20)')">🌙 إضاءة ليلية واضحة</button>
-        <button class="opt-btn" onclick="applyColor(this, 'contrast(1.34) saturate(1.12) brightness(0.98)')">🎬 تباين سينمائي</button>
+        <button class="opt-btn active" onclick="applyColor(this, 'contrast(1.08) saturate(1.22) brightness(1.06)')">🎮 ببجي متناسق 8K</button>
+        <button class="opt-btn" onclick="applyColor(this, 'contrast(1.06) saturate(1.15) brightness(1.08)')">🔥 HDR طبيعي صافي</button>
+        <button class="opt-btn" onclick="applyColor(this, 'contrast(1.04) saturate(1.12) brightness(1.16)')">🌙 تفتيح الظلال</button>
+        <button class="opt-btn" onclick="applyColor(this, 'contrast(1.12) saturate(1.08) brightness(1.03)')">🎬 سينمائي متوازن</button>
       </div>
 
       <label style="text-align:right;">3. ملف السلاسة (60 FPS):</label>
@@ -173,7 +173,7 @@
     ];
 
     let currentSharp = "url(#sharpen8k)";
-    let currentColor = "contrast(1.26) saturate(1.48) brightness(1.06)";
+    let currentColor = "contrast(1.08) saturate(1.22) brightness(1.06)";
     let resolutionScale = 1.35;
     let targetFPS = 60;
     let playbackRate = 1.0;
@@ -208,7 +208,7 @@
       if (VALID_CODES.includes(code)) {
         document.getElementById("loginScreen").classList.add("hidden");
         document.getElementById("appScreen").classList.remove("hidden");
-        document.getElementById("welcomeUser").innerText = "مرحباً " + user + " • نسخة 8K مفعلة ✅";
+        document.getElementById("welcomeUser").innerText = "مرحباً " + user + " • نسخة 8K المتناسقة ✅";
       } else {
         err.innerText = "كود التفعيل غير صحيح!";
       }
@@ -231,7 +231,7 @@
       selectGroup(btn, "#filterGroup");
       currentColor = colorValue;
       updatePreview();
-      document.getElementById("statusText").innerText = "تم تطبيق فلتر الألوان ✨";
+      document.getElementById("statusText").innerText = "تم ضبط توازن الألوان ✨";
     }
 
     function applySmooth(btn, fps, speed, blurEffect) {
@@ -257,7 +257,7 @@
       updatePreview();
       document.getElementById("editorSection").classList.remove("hidden");
       document.getElementById("downloadLink").style.display = "none";
-      document.getElementById("statusText").innerText = "تم تفعيل حدة 8K تلقائياً • اضغط حفظ بالأسفل";
+      document.getElementById("statusText").innerText = "تم تطبيق الجودة المتناسقة والحدة النظيفة ✅";
     }
 
     async function exportVideo() {
@@ -306,10 +306,10 @@
         const blob = new Blob(chunks, { type: 'video/webm' });
         const url = URL.createObjectURL(blob);
         downloadLink.href = url;
-        downloadLink.download = "SAYED_8K_ULTRA_" + Date.now() + ".webm";
+        downloadLink.download = "SAYED_8K_CLEAN_" + Date.now() + ".webm";
         downloadLink.style.display = "block";
         exportBtn.disabled = false;
-        statusText.innerText = "✅ اكتملت معالجة 8K بنجاح! اضغط على الزر الأزرق لحفظ الفيديو.";
+        statusText.innerText = "✅ اكتملت المعالجة بجودة نظيفة! اضغط على الزر الأزرق لحفظ الفيديو.";
       };
 
       recorder.start();
@@ -320,7 +320,7 @@
           return;
         }
         const percent = Math.min(100, Math.round((video.currentTime / video.duration) * 100)) || 0;
-        statusText.innerText = "⏳ جاري معالجة 8K والحدة الفائقة: " + percent + "%";
+        statusText.innerText = "⏳ جاري المعالجة المتناسقة: " + percent + "%";
 
         ctx.filter = getCombinedFilter();
         ctx.globalAlpha = motionBlur ? 0.85 : 1.0;
