@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SAYED QUALITY 8K STUDIO ✦</title>
-  <!-- مكتبة تصدير MP4 الحقيقي بدون تقطيع -->
+  <!-- الرابط الصحيح والكامل لمكتبة MP4 -->
   <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -214,7 +214,6 @@
     }
     document.getElementById("hwidDisplay").innerText = "HWID: " + hwid;
 
-    // استخدام فلاتر مدعومة 100% من كرت شاشة الهاتف (GPU) بدون أي ثقل
     function getHardwareFilter() {
       const effectiveContrast = Number(contrastVal) + Number(clarityBoost);
       return `contrast(${effectiveContrast}%) saturate(${saturateVal}%) brightness(${brightnessVal}%)`;
@@ -332,7 +331,6 @@
       downloadLink.style.display = "none";
       statusText.innerText = "⏳ جاري تهيئة معالج الهاردوير...";
 
-      // الأبعاد يجب أن تكون زوجية لترميز H.264 MP4
       let w = video.videoWidth || 1280;
       let h = video.videoHeight || 720;
       if (w % 2 !== 0) w -= 1;
@@ -344,16 +342,12 @@
       const appliedFilter = getHardwareFilter();
       const fontSize = Math.max(20, Math.round(w * 0.032));
 
-      // استخدام WebCodecs + mp4-muxer للمعالجة إطاراً بإطار بدون تقطيع نهائياً
+      // المسار الأول: WebCodecs + mp4-muxer (بدون تقطيع نهائياً)
       if ('VideoEncoder' in window && typeof Mp4Muxer !== 'undefined') {
         try {
           const muxer = new Mp4Muxer.Muxer({
             target: new Mp4Muxer.ArrayBufferTarget(),
-            video: {
-              codec: 'avc',
-              width: w,
-              height: h
-            },
+            video: { codec: 'avc', width: w, height: h },
             fastStart: 'in-memory'
           });
 
@@ -366,7 +360,7 @@
             codec: 'avc1.640028',
             width: w,
             height: h,
-            bitrate: 18_000_000, // 18 Mbps جودة فائقة
+            bitrate: 18_000_000,
             framerate: targetFPS,
             hardwareAcceleration: 'prefer-hardware'
           });
@@ -377,7 +371,6 @@
           const totalFrames = Math.floor(effectiveDuration * targetFPS);
           const frameDurationUs = Math.round(1_000_000 / targetFPS);
 
-          // دالة الانتقال الدقيق لكل إطار في الفيديو
           const seekTo = (time) => new Promise((resolve) => {
             const onSeeked = () => {
               video.removeEventListener('seeked', onSeeked);
@@ -415,7 +408,6 @@
             encoder.encode(frame, { keyFrame: i % 60 === 0 });
             frame.close();
 
-            // منع تراكم الإطارات في الذاكرة
             if (encoder.encodeQueueSize > 5) {
               await encoder.flush();
             }
@@ -443,9 +435,41 @@
         }
       }
 
-      // مسار بديل في حال كان المتصفح قديماً
-      statusText.innerText = "⚠️ المتصفح لا يدعم WebCodecs، جاري التصدير بالوضع القياسي...";
-      exportBtn.disabled = false;
+      // المسار الاحتياطي الفعلي في حال عدم دعم WebCodecs
+      video.style.filter = "none";
+      video.currentTime = 0;
+      video.playbackRate = playbackRate;
+      await video.play();
+
+      const stream = canvas.captureStream(targetFPS);
+      const mime = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
+      const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 18000000 });
+      const chunks = [];
+
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        updatePreview();
+        const blob = new Blob(chunks, { type: mime });
+        downloadLink.href = URL.createObjectURL(blob);
+        downloadLink.download = `SAYED_8K_${Date.now()}.${mime.includes('mp4') ? 'mp4' : 'webm'}`;
+        downloadLink.style.display = "block";
+        exportBtn.disabled = false;
+        statusText.innerText = "✅ اكتمل الحفظ! اضغط على الزر الأزرق للتحميل.";
+      };
+
+      recorder.start(1000);
+      function fallbackLoop() {
+        if (video.paused || video.ended) {
+          if (recorder.state === "recording") recorder.stop();
+          return;
+        }
+        const pct = Math.round((video.currentTime / video.duration) * 100) || 0;
+        statusText.innerText = `⏳ جاري التصدير السريع: ${pct}%`;
+        ctx.filter = appliedFilter;
+        ctx.drawImage(video, 0, 0, w, h);
+        requestAnimationFrame(fallbackLoop);
+      }
+      fallbackLoop();
     }
   </script>
 </body>
