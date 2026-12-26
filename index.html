@@ -79,7 +79,7 @@
     video { width: 100%; border-radius: 12px; background: #000; max-height: 260px; display: block; }
     .watermark-preview {
       position: absolute; bottom: 14px; left: 14px;
-      color: rgba(255, 255, 255, 0.65); font-weight: 800; font-size: 13px;
+      color: rgba(255, 255, 255, 0.7); font-weight: 800; font-size: 13px;
       text-shadow: 0 1px 4px rgba(0,0,0,0.8); pointer-events: none;
     }
     .status { font-size: 13px; color: #34d399; margin-top: 10px; line-height: 1.5; }
@@ -87,20 +87,20 @@
 </head>
 <body>
 
-  <!-- مصفوفات حدة نظيفة ومتوازنة -->
+  <!-- مصفوفة المعاينة السريعة -->
   <svg style="position:absolute; width:0; height:0;" aria-hidden="true">
     <defs>
       <filter id="sharpen4k">
         <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="
-          0 -0.25 0
-         -0.25 2.0 -0.25
-          0 -0.25 0"/>
+          0 -0.35 0
+         -0.35 2.4 -0.35
+          0 -0.35 0"/>
       </filter>
       <filter id="sharpen8k">
         <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="
-          0 -0.45 0
-         -0.45 2.8 -0.45
-          0 -0.45 0"/>
+          0 -0.55 0
+         -0.55 3.2 -0.55
+          0 -0.55 0"/>
       </filter>
     </defs>
   </svg>
@@ -126,7 +126,7 @@
     <p id="errorMsg" style="color:#f43f5e; font-size:12px; margin-top:10px;"></p>
   </div>
 
-  <!-- شاشة الاستوديو المتكاملة -->
+  <!-- شاشة الاستوديو -->
   <div class="container hidden" id="appScreen">
     <div class="logo">✦ SAYED <span>8K STUDIO</span> ✦</div>
     <div class="subtitle" id="welcomeUser">أهلاً بك</div>
@@ -139,39 +139,39 @@
 
     <div class="upload-box" onclick="document.getElementById('videoFile').click()">
       <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">اختر الفيديو من جوالك</div>
-      <div style="font-size:11px; color:#9ca3af;">MP4 أو MOV • تصدير MP4 بجودة 8K وسلاسة 60 FPS</div>
+      <div style="font-size:11px; color:#9ca3af;">تصدير عالي البت 25Mbps • شاربين حقيقي بدون فقدان جودة</div>
       <input type="file" id="videoFile" accept="video/*" class="hidden" onchange="loadVideo(event)" />
     </div>
 
     <div id="editorSection" class="hidden">
-      <label style="text-align:right;">1. قوة الشاربين والوضوح (Sharpen):</label>
+      <label style="text-align:right;">1. قوة الشاربين الحقيقي (Real Sharpen):</label>
       <div class="row-btns" id="sharpGroup">
-        <button class="opt-btn active" onclick="applySharp(this, 'url(#sharpen8k)', 1.35)">💎 حدة 8K نظيفة</button>
-        <button class="opt-btn" onclick="applySharp(this, 'url(#sharpen4k)', 1.15)">✨ حدة 4K ناعمة</button>
-        <button class="opt-btn" onclick="applySharp(this, '', 1.0)">📷 بدون حدة</button>
+        <button class="opt-btn active" onclick="applySharp(this, 'url(#sharpen8k)', 0.55)">💎 حدة 8K فائقة</button>
+        <button class="opt-btn" onclick="applySharp(this, 'url(#sharpen4k)', 0.32)">✨ حدة 4K متوازنة</button>
+        <button class="opt-btn" onclick="applySharp(this, '', 0)">📷 بدون حدة</button>
       </div>
 
       <label style="text-align:right;">2. قوالب الألوان الجاهزة:</label>
       <div class="grid-btns" id="filterGroup">
-        <button class="opt-btn active" onclick="setPresetColors(this, 108, 122, 106)">🎮 ببجي متناسق 8K</button>
-        <button class="opt-btn" onclick="setPresetColors(this, 106, 115, 108)">🔥 HDR طبيعي صافي</button>
-        <button class="opt-btn" onclick="setPresetColors(this, 104, 112, 116)">🌙 تفتيح الظلال</button>
-        <button class="opt-btn" onclick="setPresetColors(this, 112, 108, 103)">🎬 سينمائي متوازن</button>
+        <button class="opt-btn active" onclick="setPresetColors(this, 110, 125, 105)">🎮 ببجي متناسق 8K</button>
+        <button class="opt-btn" onclick="setPresetColors(this, 108, 118, 108)">🔥 HDR طبيعي صافي</button>
+        <button class="opt-btn" onclick="setPresetColors(this, 105, 114, 116)">🌙 تفتيح الظلال</button>
+        <button class="opt-btn" onclick="setPresetColors(this, 114, 110, 103)">🎬 سينمائي متوازن</button>
       </div>
 
       <label style="text-align:right;">3. التحكم اليدوي الدقيق (Sliders):</label>
       <div class="sliders-box">
         <div class="slider-row">
-          <div class="slider-header"><span>تشبع الألوان (Saturation)</span><span id="satVal">122%</span></div>
-          <input type="range" id="satRange" min="80" max="160" value="122" oninput="onSliderChange()" />
+          <div class="slider-header"><span>تشبع الألوان (Saturation)</span><span id="satVal">125%</span></div>
+          <input type="range" id="satRange" min="80" max="160" value="125" oninput="onSliderChange()" />
         </div>
         <div class="slider-row">
-          <div class="slider-header"><span>التباين (Contrast)</span><span id="conVal">108%</span></div>
-          <input type="range" id="conRange" min="85" max="135" value="108" oninput="onSliderChange()" />
+          <div class="slider-header"><span>التباين (Contrast)</span><span id="conVal">110%</span></div>
+          <input type="range" id="conRange" min="85" max="135" value="110" oninput="onSliderChange()" />
         </div>
         <div class="slider-row">
-          <div class="slider-header"><span>الإضاءة (Brightness)</span><span id="briVal">106%</span></div>
-          <input type="range" id="briRange" min="85" max="130" value="106" oninput="onSliderChange()" />
+          <div class="slider-header"><span>الإضاءة (Brightness)</span><span id="briVal">105%</span></div>
+          <input type="range" id="briRange" min="85" max="130" value="105" oninput="onSliderChange()" />
         </div>
       </div>
 
@@ -199,7 +199,7 @@
         onpointerleave="showOriginal(false)"
         onpointercancel="showOriginal(false)">👁️ اضغط مطولاً لمشاهدة الفيديو الأصلي (قبل)</button>
 
-      <button id="exportBtn" class="btn btn-green" onclick="exportVideo()">معالجة وحفظ الفيديو بصيغة MP4 ⬇️</button>
+      <button id="exportBtn" class="btn btn-green" onclick="exportVideo()">معالجة وحفظ الفيديو بأعلى جودة ⬇️</button>
       <a id="downloadLink" class="btn" style="display:none; text-decoration:none; background:#2563eb;">اضغط هنا لتحميل الفيديو الجاهز ✅</a>
       <div class="status" id="statusText"></div>
     </div>
@@ -216,11 +216,11 @@
       "8K-PRO"
     ];
 
-    let currentSharp = "url(#sharpen8k)";
-    let contrastVal = 108;
-    let saturateVal = 122;
-    let brightnessVal = 106;
-    let resolutionScale = 1.35;
+    let currentSharpSvg = "url(#sharpen8k)";
+    let sharpStrength = 0.55;
+    let contrastVal = 110;
+    let saturateVal = 125;
+    let brightnessVal = 105;
     let targetFPS = 60;
     let playbackRate = 1.0;
     let motionBlur = false;
@@ -232,14 +232,17 @@
     }
     document.getElementById("hwidDisplay").innerText = "HWID: " + hwid;
 
-    function getCombinedFilter() {
-      const colorPart = `contrast(${contrastVal}%) saturate(${saturateVal}%) brightness(${brightnessVal}%)`;
-      return (currentSharp ? currentSharp + " " : "") + colorPart;
+    function getColorFilterOnly() {
+      return `contrast(${contrastVal}%) saturate(${saturateVal}%) brightness(${brightnessVal}%)`;
+    }
+
+    function getPreviewFilter() {
+      return (currentSharpSvg ? currentSharpSvg + " " : "") + getColorFilterOnly();
     }
 
     function updatePreview() {
       const video = document.getElementById("previewVideo");
-      video.style.filter = getCombinedFilter();
+      video.style.filter = getPreviewFilter();
       video.playbackRate = playbackRate;
     }
 
@@ -271,12 +274,12 @@
       btn.classList.add("active");
     }
 
-    function applySharp(btn, sharpUrl, scale) {
+    function applySharp(btn, svgUrl, strength) {
       selectGroup(btn, "#sharpGroup");
-      currentSharp = sharpUrl;
-      resolutionScale = scale;
+      currentSharpSvg = svgUrl;
+      sharpStrength = strength;
       updatePreview();
-      document.getElementById("statusText").innerText = "تم تفعيل: " + btn.innerText;
+      document.getElementById("statusText").innerText = "تم ضبط الشاربين: " + btn.innerText;
     }
 
     function setPresetColors(btn, con, sat, bri) {
@@ -321,7 +324,7 @@
 
     function showOriginal(isOriginal) {
       const video = document.getElementById("previewVideo");
-      video.style.filter = isOriginal ? "none" : getCombinedFilter();
+      video.style.filter = isOriginal ? "none" : getPreviewFilter();
       video.playbackRate = isOriginal ? 1.0 : playbackRate;
     }
 
@@ -333,13 +336,43 @@
       updatePreview();
       document.getElementById("editorSection").classList.remove("hidden");
       document.getElementById("downloadLink").style.display = "none";
-      document.getElementById("statusText").innerText = "جاهز للتعديل والحفظ بصيغة MP4 ✅";
+      document.getElementById("statusText").innerText = "جاهز للمعالجة والحفظ بأعلى دقة ✅";
+    }
+
+    // خوارزمية شاربين حقيقية على مستوى البكسلات لضمان بقاء الحدة في الملف المحفوظ
+    function applyPixelSharpen(ctx, w, h, mix) {
+      if (mix <= 0) return;
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const src = imgData.data;
+      const output = ctx.createImageData(w, h);
+      const dst = output.data;
+
+      const weight = mix;
+      const center = 1 + 4 * weight;
+
+      for (let y = 1; y < h - 1; y++) {
+        const row = y * w;
+        for (let x = 1; x < w - 1; x++) {
+          const i = (row + x) * 4;
+          const up = ((y - 1) * w + x) * 4;
+          const down = ((y + 1) * w + x) * 4;
+          const left = (row + (x - 1)) * 4;
+          const right = (row + (x + 1)) * 4;
+
+          for (let c = 0; c < 3; c++) {
+            const val = src[i + c] * center - weight * (src[up + c] + src[down + c] + src[left + c] + src[right + c]);
+            dst[i + c] = val < 0 ? 0 : (val > 255 ? 255 : val);
+          }
+          dst[i + 3] = src[i + 3];
+        }
+      }
+      ctx.putImageData(output, 0, 0);
     }
 
     async function exportVideo() {
       const video = document.getElementById("previewVideo");
       const canvas = document.getElementById("processCanvas");
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
       const exportBtn = document.getElementById("exportBtn");
       const statusText = document.getElementById("statusText");
       const downloadLink = document.getElementById("downloadLink");
@@ -350,10 +383,13 @@
       exportBtn.disabled = true;
       downloadLink.style.display = "none";
 
-      const baseW = video.videoWidth || 720;
-      const baseH = video.videoHeight || 1280;
-      canvas.width = Math.round(baseW * resolutionScale);
-      canvas.height = Math.round(baseH * resolutionScale);
+      // الحفاظ على الدقة الأصلية الكاملة للفيديو (1080p / 2K / 4K)
+      const w = video.videoWidth || 1280;
+      const h = video.videoHeight || 720;
+      canvas.width = w;
+      canvas.height = h;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
 
       video.currentTime = 0;
       video.playbackRate = playbackRate;
@@ -370,7 +406,6 @@
         }
       } catch (e) {}
 
-      // اختيار أفضل صيغة MP4 مدعومة في المتصفح
       const mimeCandidates = [
         'video/mp4;codecs=avc1',
         'video/mp4',
@@ -385,9 +420,10 @@
         }
       }
 
+      // رفع معدل البت إلى 25 Mbps لمنع ضغط الفيديو والحفاظ على كل التفاصيل
       const options = chosenMime
-        ? { mimeType: chosenMime, videoBitsPerSecond: 12000000 }
-        : { videoBitsPerSecond: 12000000 };
+        ? { mimeType: chosenMime, videoBitsPerSecond: 25000000 }
+        : { videoBitsPerSecond: 25000000 };
 
       const recorder = new MediaRecorder(combinedStream, options);
       const chunks = [];
@@ -401,10 +437,10 @@
         const blob = new Blob(chunks, { type: blobType });
         const url = URL.createObjectURL(blob);
         downloadLink.href = url;
-        downloadLink.download = `SAYED_8K_${Date.now()}.${ext}`;
+        downloadLink.download = `SAYED_8K_HIGH_BITRATE_${Date.now()}.${ext}`;
         downloadLink.style.display = "block";
         exportBtn.disabled = false;
-        statusText.innerText = "✅ اكتملت المعالجة بنجاح! اضغط على الزر الأزرق لحفظ الفيديو.";
+        statusText.innerText = "✅ اكتملت المعالجة بأعلى جودة وشاربين حقيقي! اضغط على الزر الأزرق للحفظ.";
       };
 
       recorder.start();
@@ -415,22 +451,27 @@
           return;
         }
         const percent = Math.min(100, Math.round((video.currentTime / video.duration) * 100)) || 0;
-        statusText.innerText = "⏳ جاري المعالجة المتناسقة: " + percent + "%";
+        statusText.innerText = "⏳ جاري المعالجة الفائقة (25Mbps + Sharpen): " + percent + "%";
 
-        ctx.filter = getCombinedFilter();
+        ctx.filter = getColorFilterOnly();
         ctx.globalAlpha = motionBlur ? 0.85 : 1.0;
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        ctx.drawImage(video, 0, 0, w, h);
 
-        // رسم العلامة المائية إن وجدت
+        // تطبيق الشاربين الفعلي على البكسلات المحفوظة
+        ctx.filter = "none";
+        ctx.globalAlpha = 1.0;
+        if (sharpStrength > 0) {
+          applyPixelSharpen(ctx, w, h, sharpStrength);
+        }
+
         if (watermarkText) {
-          ctx.filter = "none";
-          ctx.globalAlpha = 0.7;
-          const fontSize = Math.max(18, Math.round(canvas.width * 0.032));
+          ctx.globalAlpha = 0.75;
+          const fontSize = Math.max(20, Math.round(w * 0.032));
           ctx.font = `bold ${fontSize}px system-ui, sans-serif`;
           ctx.fillStyle = "#ffffff";
           ctx.shadowColor = "rgba(0,0,0,0.85)";
           ctx.shadowBlur = 6;
-          ctx.fillText(watermarkText, 24, canvas.height - 24);
+          ctx.fillText(watermarkText, 24, h - 24);
         }
 
         requestAnimationFrame(drawFrame);
