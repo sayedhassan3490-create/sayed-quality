@@ -87,16 +87,16 @@
 </head>
 <body>
 
-  <!-- مصفوفة المعاينة السريعة -->
+  <!-- فلاتر الشاربين السريعة على كرت الشاشة GPU -->
   <svg style="position:absolute; width:0; height:0;" aria-hidden="true">
     <defs>
-      <filter id="sharpen4k">
+      <filter id="sharpen4k" color-interpolation-filters="sRGB">
         <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="
           0 -0.35 0
          -0.35 2.4 -0.35
           0 -0.35 0"/>
       </filter>
-      <filter id="sharpen8k">
+      <filter id="sharpen8k" color-interpolation-filters="sRGB">
         <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="
           0 -0.55 0
          -0.55 3.2 -0.55
@@ -139,16 +139,16 @@
 
     <div class="upload-box" onclick="document.getElementById('videoFile').click()">
       <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">اختر الفيديو من جوالك</div>
-      <div style="font-size:11px; color:#9ca3af;">تصدير عالي البت 25Mbps • شاربين حقيقي بدون فقدان جودة</div>
+      <div style="font-size:11px; color:#9ca3af;">تصدير عالي البت 20Mbps • معالجة GPU سريعة بدون تقطيع</div>
       <input type="file" id="videoFile" accept="video/*" class="hidden" onchange="loadVideo(event)" />
     </div>
 
     <div id="editorSection" class="hidden">
-      <label style="text-align:right;">1. قوة الشاربين الحقيقي (Real Sharpen):</label>
+      <label style="text-align:right;">1. قوة الشاربين الحقيقي (GPU Sharpen):</label>
       <div class="row-btns" id="sharpGroup">
-        <button class="opt-btn active" onclick="applySharp(this, 'url(#sharpen8k)', 0.55)">💎 حدة 8K فائقة</button>
-        <button class="opt-btn" onclick="applySharp(this, 'url(#sharpen4k)', 0.32)">✨ حدة 4K متوازنة</button>
-        <button class="opt-btn" onclick="applySharp(this, '', 0)">📷 بدون حدة</button>
+        <button class="opt-btn active" onclick="applySharp(this, 'url(#sharpen8k)')">💎 حدة 8K فائقة</button>
+        <button class="opt-btn" onclick="applySharp(this, 'url(#sharpen4k)')">✨ حدة 4K متوازنة</button>
+        <button class="opt-btn" onclick="applySharp(this, '')">📷 بدون حدة</button>
       </div>
 
       <label style="text-align:right;">2. قوالب الألوان الجاهزة:</label>
@@ -217,7 +217,6 @@
     ];
 
     let currentSharpSvg = "url(#sharpen8k)";
-    let sharpStrength = 0.55;
     let contrastVal = 110;
     let saturateVal = 125;
     let brightnessVal = 105;
@@ -232,17 +231,14 @@
     }
     document.getElementById("hwidDisplay").innerText = "HWID: " + hwid;
 
-    function getColorFilterOnly() {
-      return `contrast(${contrastVal}%) saturate(${saturateVal}%) brightness(${brightnessVal}%)`;
-    }
-
-    function getPreviewFilter() {
-      return (currentSharpSvg ? currentSharpSvg + " " : "") + getColorFilterOnly();
+    function getFullFilter() {
+      const colors = `contrast(${contrastVal}%) saturate(${saturateVal}%) brightness(${brightnessVal}%)`;
+      return currentSharpSvg ? `${currentSharpSvg} ${colors}` : colors;
     }
 
     function updatePreview() {
       const video = document.getElementById("previewVideo");
-      video.style.filter = getPreviewFilter();
+      video.style.filter = getFullFilter();
       video.playbackRate = playbackRate;
     }
 
@@ -274,10 +270,9 @@
       btn.classList.add("active");
     }
 
-    function applySharp(btn, svgUrl, strength) {
+    function applySharp(btn, svgUrl) {
       selectGroup(btn, "#sharpGroup");
       currentSharpSvg = svgUrl;
-      sharpStrength = strength;
       updatePreview();
       document.getElementById("statusText").innerText = "تم ضبط الشاربين: " + btn.innerText;
     }
@@ -324,7 +319,7 @@
 
     function showOriginal(isOriginal) {
       const video = document.getElementById("previewVideo");
-      video.style.filter = isOriginal ? "none" : getPreviewFilter();
+      video.style.filter = isOriginal ? "none" : getFullFilter();
       video.playbackRate = isOriginal ? 1.0 : playbackRate;
     }
 
@@ -339,40 +334,10 @@
       document.getElementById("statusText").innerText = "جاهز للمعالجة والحفظ بأعلى دقة ✅";
     }
 
-    // خوارزمية شاربين حقيقية على مستوى البكسلات لضمان بقاء الحدة في الملف المحفوظ
-    function applyPixelSharpen(ctx, w, h, mix) {
-      if (mix <= 0) return;
-      const imgData = ctx.getImageData(0, 0, w, h);
-      const src = imgData.data;
-      const output = ctx.createImageData(w, h);
-      const dst = output.data;
-
-      const weight = mix;
-      const center = 1 + 4 * weight;
-
-      for (let y = 1; y < h - 1; y++) {
-        const row = y * w;
-        for (let x = 1; x < w - 1; x++) {
-          const i = (row + x) * 4;
-          const up = ((y - 1) * w + x) * 4;
-          const down = ((y + 1) * w + x) * 4;
-          const left = (row + (x - 1)) * 4;
-          const right = (row + (x + 1)) * 4;
-
-          for (let c = 0; c < 3; c++) {
-            const val = src[i + c] * center - weight * (src[up + c] + src[down + c] + src[left + c] + src[right + c]);
-            dst[i + c] = val < 0 ? 0 : (val > 255 ? 255 : val);
-          }
-          dst[i + 3] = src[i + 3];
-        }
-      }
-      ctx.putImageData(output, 0, 0);
-    }
-
     async function exportVideo() {
       const video = document.getElementById("previewVideo");
       const canvas = document.getElementById("processCanvas");
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
       const exportBtn = document.getElementById("exportBtn");
       const statusText = document.getElementById("statusText");
       const downloadLink = document.getElementById("downloadLink");
@@ -383,7 +348,7 @@
       exportBtn.disabled = true;
       downloadLink.style.display = "none";
 
-      // الحفاظ على الدقة الأصلية الكاملة للفيديو (1080p / 2K / 4K)
+      // الحفاظ على الأبعاد الأصلية للفيديو بالكامل بدون تقليص
       const w = video.videoWidth || 1280;
       const h = video.videoHeight || 720;
       canvas.width = w;
@@ -391,6 +356,8 @@
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
 
+      // إيقاف الفلاتر عن عنصر المعاينة مؤقتاً لتخفيف الحمل المزدوج على المعالج أثناء الحفظ
+      video.style.filter = "none";
       video.currentTime = 0;
       video.playbackRate = playbackRate;
       await video.play();
@@ -406,10 +373,13 @@
         }
       } catch (e) {}
 
+      // اختيار أفضل ترميز يدعمه الهاتف لعدم ضغط التفاصيل
       const mimeCandidates = [
+        'video/mp4;codecs=avc1.640028',
         'video/mp4;codecs=avc1',
         'video/mp4',
         'video/webm;codecs=vp9',
+        'video/webm;codecs=vp8',
         'video/webm'
       ];
       let chosenMime = '';
@@ -420,16 +390,21 @@
         }
       }
 
-      // رفع معدل البت إلى 25 Mbps لمنع ضغط الفيديو والحفاظ على كل التفاصيل
       const options = chosenMime
-        ? { mimeType: chosenMime, videoBitsPerSecond: 25000000 }
-        : { videoBitsPerSecond: 25000000 };
+        ? { mimeType: chosenMime, videoBitsPerSecond: 20000000 }
+        : { videoBitsPerSecond: 20000000 };
 
       const recorder = new MediaRecorder(combinedStream, options);
       const chunks = [];
 
-      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.ondataavailable = e => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
       recorder.onstop = () => {
+        // إعادة الفلاتر للمعاينة بعد انتهاء الحفظ
+        updatePreview();
+
         const isMp4 = chosenMime.includes('mp4');
         const blobType = isMp4 ? 'video/mp4' : 'video/webm';
         const ext = isMp4 ? 'mp4' : 'webm';
@@ -437,36 +412,40 @@
         const blob = new Blob(chunks, { type: blobType });
         const url = URL.createObjectURL(blob);
         downloadLink.href = url;
-        downloadLink.download = `SAYED_8K_HIGH_BITRATE_${Date.now()}.${ext}`;
+        downloadLink.download = `SAYED_8K_PRO_${Date.now()}.${ext}`;
         downloadLink.style.display = "block";
         exportBtn.disabled = false;
-        statusText.innerText = "✅ اكتملت المعالجة بأعلى جودة وشاربين حقيقي! اضغط على الزر الأزرق للحفظ.";
+        statusText.innerText = "✅ اكتملت المعالجة بسلاسة 60FPS! اضغط على الزر الأزرق للحفظ.";
       };
 
-      recorder.start();
+      // تجميع البيانات كل ثانية بدلاً من الانتظار للنهاية لمنع امتلاء الرام والتقطيع
+      recorder.start(1000);
+
+      const appliedFilter = getFullFilter();
+      const fontSize = Math.max(20, Math.round(w * 0.032));
+      let lastPercent = -1;
 
       function drawFrame() {
         if (video.paused || video.ended) {
           if (recorder.state === "recording") recorder.stop();
           return;
         }
-        const percent = Math.min(100, Math.round((video.currentTime / video.duration) * 100)) || 0;
-        statusText.innerText = "⏳ جاري المعالجة الفائقة (25Mbps + Sharpen): " + percent + "%";
 
-        ctx.filter = getColorFilterOnly();
+        // تحديث النص فقط عند تغير النسبة المئوية لتسريع الأداء
+        const percent = Math.min(100, Math.round((video.currentTime / video.duration) * 100)) || 0;
+        if (percent !== lastPercent) {
+          lastPercent = percent;
+          statusText.innerText = `⏳ جاري المعالجة السريعة على GPU: ${percent}%`;
+        }
+
+        // تطبيق الألوان والشاربين مباشرة عبر GPU بدون إبطاء المعالج
+        ctx.filter = appliedFilter;
         ctx.globalAlpha = motionBlur ? 0.85 : 1.0;
         ctx.drawImage(video, 0, 0, w, h);
 
-        // تطبيق الشاربين الفعلي على البكسلات المحفوظة
-        ctx.filter = "none";
-        ctx.globalAlpha = 1.0;
-        if (sharpStrength > 0) {
-          applyPixelSharpen(ctx, w, h, sharpStrength);
-        }
-
         if (watermarkText) {
+          ctx.filter = "none";
           ctx.globalAlpha = 0.75;
-          const fontSize = Math.max(20, Math.round(w * 0.032));
           ctx.font = `bold ${fontSize}px system-ui, sans-serif`;
           ctx.fillStyle = "#ffffff";
           ctx.shadowColor = "rgba(0,0,0,0.85)";
@@ -474,10 +453,19 @@
           ctx.fillText(watermarkText, 24, h - 24);
         }
 
-        requestAnimationFrame(drawFrame);
+        // مزامنة الرسم مع إطارات الفيديو الحقيقية لمنع سقوط الإطارات
+        if ('requestVideoFrameCallback' in video) {
+          video.requestVideoFrameCallback(drawFrame);
+        } else {
+          requestAnimationFrame(drawFrame);
+        }
       }
 
-      drawFrame();
+      if ('requestVideoFrameCallback' in video) {
+        video.requestVideoFrameCallback(drawFrame);
+      } else {
+        requestAnimationFrame(drawFrame);
+      }
 
       video.onended = () => {
         if (recorder.state === "recording") recorder.stop();
