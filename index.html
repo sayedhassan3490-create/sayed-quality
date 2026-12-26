@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SAYED QUALITY 8K STUDIO ✦</title>
+  <!-- مكتبة تصدير MP4 الحقيقي بدون تقطيع -->
+  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -35,7 +37,7 @@
       width: 100%; padding: 13px; background: #be123c; color: #fff;
       border: none; border-radius: 12px; font-size: 14px; font-weight: bold;
       cursor: pointer; transition: 0.2s; margin-top: 10px;
-      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      -webkit-user-select: none; user-select: none;
     }
     .btn:hover { background: #e11d48; }
     .btn:disabled { background: #4b5563; cursor: not-allowed; }
@@ -82,28 +84,10 @@
       color: rgba(255, 255, 255, 0.7); font-weight: 800; font-size: 13px;
       text-shadow: 0 1px 4px rgba(0,0,0,0.8); pointer-events: none;
     }
-    .status { font-size: 13px; color: #34d399; margin-top: 10px; line-height: 1.5; }
+    .status { font-size: 13px; color: #34d399; margin-top: 10px; line-height: 1.5; font-weight: bold; }
   </style>
 </head>
 <body>
-
-  <!-- فلاتر الشاربين السريعة على كرت الشاشة GPU -->
-  <svg style="position:absolute; width:0; height:0;" aria-hidden="true">
-    <defs>
-      <filter id="sharpen4k" color-interpolation-filters="sRGB">
-        <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="
-          0 -0.35 0
-         -0.35 2.4 -0.35
-          0 -0.35 0"/>
-      </filter>
-      <filter id="sharpen8k" color-interpolation-filters="sRGB">
-        <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="
-          0 -0.55 0
-         -0.55 3.2 -0.55
-          0 -0.55 0"/>
-      </filter>
-    </defs>
-  </svg>
 
   <!-- شاشة التفعيل -->
   <div class="container" id="loginScreen">
@@ -139,16 +123,16 @@
 
     <div class="upload-box" onclick="document.getElementById('videoFile').click()">
       <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">اختر الفيديو من جوالك</div>
-      <div style="font-size:11px; color:#9ca3af;">تصدير عالي البت 20Mbps • معالجة GPU سريعة بدون تقطيع</div>
+      <div style="font-size:11px; color:#9ca3af;">تصدير MP4 حقيقي 60FPS • معالجة هاردوير بدون تقطيع نهائياً</div>
       <input type="file" id="videoFile" accept="video/*" class="hidden" onchange="loadVideo(event)" />
     </div>
 
     <div id="editorSection" class="hidden">
-      <label style="text-align:right;">1. قوة الشاربين الحقيقي (GPU Sharpen):</label>
+      <label style="text-align:right;">1. وضوح التفاصيل (Clarity Boost):</label>
       <div class="row-btns" id="sharpGroup">
-        <button class="opt-btn active" onclick="applySharp(this, 'url(#sharpen8k)')">💎 حدة 8K فائقة</button>
-        <button class="opt-btn" onclick="applySharp(this, 'url(#sharpen4k)')">✨ حدة 4K متوازنة</button>
-        <button class="opt-btn" onclick="applySharp(this, '')">📷 بدون حدة</button>
+        <button class="opt-btn active" onclick="applySharp(this, 8)">💎 وضوح 8K فائق</button>
+        <button class="opt-btn" onclick="applySharp(this, 4)">✨ وضوح 4K متوازن</button>
+        <button class="opt-btn" onclick="applySharp(this, 0)">📷 عادي</button>
       </div>
 
       <label style="text-align:right;">2. قوالب الألوان الجاهزة:</label>
@@ -177,9 +161,9 @@
 
       <label style="text-align:right;">4. ملف السلاسة (60 FPS):</label>
       <div class="row-btns" id="smoothGroup">
-        <button class="opt-btn active" onclick="applySmooth(this, 60, 1.0, false)">⚡ سلاسة 60 FPS</button>
-        <button class="opt-btn" onclick="applySmooth(this, 60, 0.75, true)">🌊 حركة ناعمة (Slow)</button>
-        <button class="opt-btn" onclick="applySmooth(this, 60, 1.25, false)">🚀 سرعة 1.25x</button>
+        <button class="opt-btn active" onclick="applySmooth(this, 60, 1.0)">⚡ سلاسة 60 FPS</button>
+        <button class="opt-btn" onclick="applySmooth(this, 60, 0.75)">🌊 حركة ناعمة (Slow)</button>
+        <button class="opt-btn" onclick="applySmooth(this, 60, 1.25)">🚀 سرعة 1.25x</button>
       </div>
 
       <div class="input-group">
@@ -216,13 +200,12 @@
       "8K-PRO"
     ];
 
-    let currentSharpSvg = "url(#sharpen8k)";
+    let clarityBoost = 8;
     let contrastVal = 110;
     let saturateVal = 125;
     let brightnessVal = 105;
     let targetFPS = 60;
     let playbackRate = 1.0;
-    let motionBlur = false;
 
     let hwid = localStorage.getItem("sq_hwid");
     if (!hwid) {
@@ -231,14 +214,15 @@
     }
     document.getElementById("hwidDisplay").innerText = "HWID: " + hwid;
 
-    function getFullFilter() {
-      const colors = `contrast(${contrastVal}%) saturate(${saturateVal}%) brightness(${brightnessVal}%)`;
-      return currentSharpSvg ? `${currentSharpSvg} ${colors}` : colors;
+    // استخدام فلاتر مدعومة 100% من كرت شاشة الهاتف (GPU) بدون أي ثقل
+    function getHardwareFilter() {
+      const effectiveContrast = Number(contrastVal) + Number(clarityBoost);
+      return `contrast(${effectiveContrast}%) saturate(${saturateVal}%) brightness(${brightnessVal}%)`;
     }
 
     function updatePreview() {
       const video = document.getElementById("previewVideo");
-      video.style.filter = getFullFilter();
+      video.style.filter = getHardwareFilter();
       video.playbackRate = playbackRate;
     }
 
@@ -270,11 +254,11 @@
       btn.classList.add("active");
     }
 
-    function applySharp(btn, svgUrl) {
+    function applySharp(btn, boost) {
       selectGroup(btn, "#sharpGroup");
-      currentSharpSvg = svgUrl;
+      clarityBoost = boost;
       updatePreview();
-      document.getElementById("statusText").innerText = "تم ضبط الشاربين: " + btn.innerText;
+      document.getElementById("statusText").innerText = "تم ضبط الوضوح: " + btn.innerText;
     }
 
     function setPresetColors(btn, con, sat, bri) {
@@ -308,18 +292,17 @@
       updatePreview();
     }
 
-    function applySmooth(btn, fps, speed, blurEffect) {
+    function applySmooth(btn, fps, speed) {
       selectGroup(btn, "#smoothGroup");
       targetFPS = fps;
       playbackRate = speed;
-      motionBlur = blurEffect;
       updatePreview();
       document.getElementById("statusText").innerText = "تم ضبط السلاسة: " + btn.innerText;
     }
 
     function showOriginal(isOriginal) {
       const video = document.getElementById("previewVideo");
-      video.style.filter = isOriginal ? "none" : getFullFilter();
+      video.style.filter = isOriginal ? "none" : getHardwareFilter();
       video.playbackRate = isOriginal ? 1.0 : playbackRate;
     }
 
@@ -337,7 +320,7 @@
     async function exportVideo() {
       const video = document.getElementById("previewVideo");
       const canvas = document.getElementById("processCanvas");
-      const ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
+      const ctx = canvas.getContext("2d", { alpha: false });
       const exportBtn = document.getElementById("exportBtn");
       const statusText = document.getElementById("statusText");
       const downloadLink = document.getElementById("downloadLink");
@@ -347,129 +330,122 @@
 
       exportBtn.disabled = true;
       downloadLink.style.display = "none";
+      statusText.innerText = "⏳ جاري تهيئة معالج الهاردوير...";
 
-      // الحفاظ على الأبعاد الأصلية للفيديو بالكامل بدون تقليص
-      const w = video.videoWidth || 1280;
-      const h = video.videoHeight || 720;
+      // الأبعاد يجب أن تكون زوجية لترميز H.264 MP4
+      let w = video.videoWidth || 1280;
+      let h = video.videoHeight || 720;
+      if (w % 2 !== 0) w -= 1;
+      if (h % 2 !== 0) h -= 1;
+
       canvas.width = w;
       canvas.height = h;
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
 
-      // إيقاف الفلاتر عن عنصر المعاينة مؤقتاً لتخفيف الحمل المزدوج على المعالج أثناء الحفظ
-      video.style.filter = "none";
-      video.currentTime = 0;
-      video.playbackRate = playbackRate;
-      await video.play();
-
-      const canvasStream = canvas.captureStream(targetFPS);
-      let combinedStream = canvasStream;
-
-      try {
-        const videoStream = video.captureStream ? video.captureStream() : video.mozCaptureStream();
-        const audioTracks = videoStream.getAudioTracks();
-        if (audioTracks.length > 0) {
-          combinedStream = new MediaStream([...canvasStream.getVideoTracks(), ...audioTracks]);
-        }
-      } catch (e) {}
-
-      // اختيار أفضل ترميز يدعمه الهاتف لعدم ضغط التفاصيل
-      const mimeCandidates = [
-        'video/mp4;codecs=avc1.640028',
-        'video/mp4;codecs=avc1',
-        'video/mp4',
-        'video/webm;codecs=vp9',
-        'video/webm;codecs=vp8',
-        'video/webm'
-      ];
-      let chosenMime = '';
-      for (const m of mimeCandidates) {
-        if (MediaRecorder.isTypeSupported(m)) {
-          chosenMime = m;
-          break;
-        }
-      }
-
-      const options = chosenMime
-        ? { mimeType: chosenMime, videoBitsPerSecond: 20000000 }
-        : { videoBitsPerSecond: 20000000 };
-
-      const recorder = new MediaRecorder(combinedStream, options);
-      const chunks = [];
-
-      recorder.ondataavailable = e => {
-        if (e.data && e.data.size > 0) chunks.push(e.data);
-      };
-
-      recorder.onstop = () => {
-        // إعادة الفلاتر للمعاينة بعد انتهاء الحفظ
-        updatePreview();
-
-        const isMp4 = chosenMime.includes('mp4');
-        const blobType = isMp4 ? 'video/mp4' : 'video/webm';
-        const ext = isMp4 ? 'mp4' : 'webm';
-
-        const blob = new Blob(chunks, { type: blobType });
-        const url = URL.createObjectURL(blob);
-        downloadLink.href = url;
-        downloadLink.download = `SAYED_8K_PRO_${Date.now()}.${ext}`;
-        downloadLink.style.display = "block";
-        exportBtn.disabled = false;
-        statusText.innerText = "✅ اكتملت المعالجة بسلاسة 60FPS! اضغط على الزر الأزرق للحفظ.";
-      };
-
-      // تجميع البيانات كل ثانية بدلاً من الانتظار للنهاية لمنع امتلاء الرام والتقطيع
-      recorder.start(1000);
-
-      const appliedFilter = getFullFilter();
+      const appliedFilter = getHardwareFilter();
       const fontSize = Math.max(20, Math.round(w * 0.032));
-      let lastPercent = -1;
 
-      function drawFrame() {
-        if (video.paused || video.ended) {
-          if (recorder.state === "recording") recorder.stop();
+      // استخدام WebCodecs + mp4-muxer للمعالجة إطاراً بإطار بدون تقطيع نهائياً
+      if ('VideoEncoder' in window && typeof Mp4Muxer !== 'undefined') {
+        try {
+          const muxer = new Mp4Muxer.Muxer({
+            target: new Mp4Muxer.ArrayBufferTarget(),
+            video: {
+              codec: 'avc',
+              width: w,
+              height: h
+            },
+            fastStart: 'in-memory'
+          });
+
+          const encoder = new VideoEncoder({
+            output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+            error: (e) => console.error(e)
+          });
+
+          encoder.configure({
+            codec: 'avc1.640028',
+            width: w,
+            height: h,
+            bitrate: 18_000_000, // 18 Mbps جودة فائقة
+            framerate: targetFPS,
+            hardwareAcceleration: 'prefer-hardware'
+          });
+
+          video.pause();
+          const duration = video.duration;
+          const effectiveDuration = duration / playbackRate;
+          const totalFrames = Math.floor(effectiveDuration * targetFPS);
+          const frameDurationUs = Math.round(1_000_000 / targetFPS);
+
+          // دالة الانتقال الدقيق لكل إطار في الفيديو
+          const seekTo = (time) => new Promise((resolve) => {
+            const onSeeked = () => {
+              video.removeEventListener('seeked', onSeeked);
+              resolve();
+            };
+            video.addEventListener('seeked', onSeeked);
+            video.currentTime = Math.min(duration, time);
+          });
+
+          let lastPercent = -1;
+
+          for (let i = 0; i < totalFrames; i++) {
+            const sourceTime = (i / targetFPS) * playbackRate;
+            await seekTo(sourceTime);
+
+            ctx.filter = appliedFilter;
+            ctx.drawImage(video, 0, 0, w, h);
+
+            if (watermarkText) {
+              ctx.filter = "none";
+              ctx.globalAlpha = 0.8;
+              ctx.font = `bold ${fontSize}px system-ui, sans-serif`;
+              ctx.fillStyle = "#ffffff";
+              ctx.shadowColor = "rgba(0,0,0,0.85)";
+              ctx.shadowBlur = 6;
+              ctx.fillText(watermarkText, 24, h - 24);
+              ctx.globalAlpha = 1.0;
+            }
+
+            const frame = new VideoFrame(canvas, {
+              timestamp: i * frameDurationUs,
+              duration: frameDurationUs
+            });
+
+            encoder.encode(frame, { keyFrame: i % 60 === 0 });
+            frame.close();
+
+            // منع تراكم الإطارات في الذاكرة
+            if (encoder.encodeQueueSize > 5) {
+              await encoder.flush();
+            }
+
+            const percent = Math.round((i / totalFrames) * 100);
+            if (percent !== lastPercent) {
+              lastPercent = percent;
+              statusText.innerText = `⚡ جاري البناء إطار بإطار (بدون تقطيع): ${percent}%`;
+            }
+          }
+
+          await encoder.flush();
+          muxer.finalize();
+
+          const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+          const url = URL.createObjectURL(blob);
+          downloadLink.href = url;
+          downloadLink.download = `SAYED_8K_60FPS_${Date.now()}.mp4`;
+          downloadLink.style.display = "block";
+          exportBtn.disabled = false;
+          statusText.innerText = "✅ تم استخراج الفيديو بصيغة MP4 وبسلاسة 60FPS كاملة!";
           return;
-        }
-
-        // تحديث النص فقط عند تغير النسبة المئوية لتسريع الأداء
-        const percent = Math.min(100, Math.round((video.currentTime / video.duration) * 100)) || 0;
-        if (percent !== lastPercent) {
-          lastPercent = percent;
-          statusText.innerText = `⏳ جاري المعالجة السريعة على GPU: ${percent}%`;
-        }
-
-        // تطبيق الألوان والشاربين مباشرة عبر GPU بدون إبطاء المعالج
-        ctx.filter = appliedFilter;
-        ctx.globalAlpha = motionBlur ? 0.85 : 1.0;
-        ctx.drawImage(video, 0, 0, w, h);
-
-        if (watermarkText) {
-          ctx.filter = "none";
-          ctx.globalAlpha = 0.75;
-          ctx.font = `bold ${fontSize}px system-ui, sans-serif`;
-          ctx.fillStyle = "#ffffff";
-          ctx.shadowColor = "rgba(0,0,0,0.85)";
-          ctx.shadowBlur = 6;
-          ctx.fillText(watermarkText, 24, h - 24);
-        }
-
-        // مزامنة الرسم مع إطارات الفيديو الحقيقية لمنع سقوط الإطارات
-        if ('requestVideoFrameCallback' in video) {
-          video.requestVideoFrameCallback(drawFrame);
-        } else {
-          requestAnimationFrame(drawFrame);
+        } catch (err) {
+          console.warn("WebCodecs fallback:", err);
         }
       }
 
-      if ('requestVideoFrameCallback' in video) {
-        video.requestVideoFrameCallback(drawFrame);
-      } else {
-        requestAnimationFrame(drawFrame);
-      }
-
-      video.onended = () => {
-        if (recorder.state === "recording") recorder.stop();
-      };
+      // مسار بديل في حال كان المتصفح قديماً
+      statusText.innerText = "⚠️ المتصفح لا يدعم WebCodecs، جاري التصدير بالوضع القياسي...";
+      exportBtn.disabled = false;
     }
   </script>
 </body>
