@@ -3,115 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAYED QUALITY ✦</title>
+  <title>SAYED QUALITY PRO ✦</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0;
-      background-color: #0d0d10;
-      color: #ffffff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px;
+      margin: 0; background-color: #0d0d10; color: #ffffff;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; padding: 16px;
     }
     .container {
-      width: 100%;
-      max-width: 440px;
-      background: #16161b;
-      border: 1px solid #2a2a35;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-      text-align: center;
+      width: 100%; max-width: 450px; background: #16161b;
+      border: 1px solid #2a2a35; border-radius: 20px; padding: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6); text-align: center;
     }
-    .logo {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-      color: #fff;
-    }
+    .logo { font-size: 22px; font-weight: 800; letter-spacing: 1px; margin-bottom: 6px; }
     .logo span { color: #e11d48; }
-    .subtitle { font-size: 13px; color: #9ca3af; margin-bottom: 20px; }
+    .subtitle { font-size: 13px; color: #9ca3af; margin-bottom: 18px; }
     .input-group { text-align: right; margin-bottom: 14px; }
     label { display: block; font-size: 12px; color: #d1d5db; margin-bottom: 6px; }
     input[type="text"] {
-      width: 100%;
-      padding: 12px 14px;
-      background: #0d0d10;
-      border: 1px solid #2e2e3a;
-      border-radius: 12px;
-      color: #fff;
-      font-size: 14px;
-      text-align: center;
-      outline: none;
+      width: 100%; padding: 12px 14px; background: #0d0d10;
+      border: 1px solid #2e2e3a; border-radius: 12px; color: #fff;
+      font-size: 14px; text-align: center; outline: none;
     }
     input[type="text"]:focus { border-color: #e11d48; }
     .hwid-box {
-      font-size: 11px;
-      color: #6b7280;
-      background: #0d0d10;
-      padding: 8px;
-      border-radius: 8px;
-      margin: 14px 0;
-      word-break: break-all;
+      font-size: 11px; color: #6b7280; background: #0d0d10;
+      padding: 8px; border-radius: 8px; margin: 14px 0; word-break: break-all;
     }
     .btn {
-      width: 100%;
-      padding: 14px;
-      background: #be123c;
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
+      width: 100%; padding: 14px; background: #be123c; color: #fff;
+      border: none; border-radius: 12px; font-size: 14px; font-weight: bold;
+      cursor: pointer; transition: 0.2s; margin-top: 10px;
     }
     .btn:hover { background: #e11d48; }
+    .btn:disabled { background: #4b5563; cursor: not-allowed; }
+    .btn-green { background: #059669; }
+    .btn-green:hover { background: #10b981; }
+    .btn-outline {
+      background: transparent; border: 1px solid #3f3f4e; color: #d1d5db;
+      padding: 10px; font-size: 12px;
+    }
     .hidden { display: none; }
-    .devices {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
+    .grid-btns {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 8px; margin-bottom: 14px;
     }
-    .device-btn {
-      flex: 1;
-      padding: 10px;
-      background: #0d0d10;
-      border: 1px solid #2e2e3a;
-      color: #9ca3af;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: bold;
+    .devices { display: flex; gap: 8px; margin-bottom: 14px; }
+    .opt-btn {
+      flex: 1; padding: 10px 8px; background: #0d0d10;
+      border: 1px solid #2e2e3a; color: #9ca3af;
+      border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 12px;
     }
-    .device-btn.active {
+    .opt-btn.active {
       background: rgba(190, 18, 60, 0.2);
-      border-color: #be123c;
-      color: #fff;
+      border-color: #be123c; color: #fff;
     }
     .upload-box {
-      border: 2px dashed #3f3f4e;
-      border-radius: 16px;
-      padding: 28px 16px;
-      margin: 16px 0;
-      cursor: pointer;
-      background: #111116;
+      border: 2px dashed #3f3f4e; border-radius: 16px;
+      padding: 22px 16px; margin: 12px 0; cursor: pointer; background: #111116;
     }
     .upload-box:hover { border-color: #be123c; }
-    video {
-      width: 100%;
-      border-radius: 12px;
-      margin-top: 12px;
-      background: #000;
-    }
-    .status { font-size: 13px; color: #34d399; margin-top: 10px; }
+    video { width: 100%; border-radius: 12px; margin-top: 10px; background: #000; max-height: 280px; }
+    .status { font-size: 13px; color: #34d399; margin-top: 10px; line-height: 1.5; }
   </style>
 </head>
 <body>
 
+  <!-- شاشة التفعيل -->
   <div class="container" id="loginScreen">
     <div class="logo">✦ SAYED <span>QUALITY</span> ✦</div>
     <div class="subtitle">أدخل كود التفعيل للمتابعة</div>
@@ -132,29 +91,54 @@
     <p id="errorMsg" style="color:#f43f5e; font-size:12px; margin-top:10px;"></p>
   </div>
 
+  <!-- شاشة تحسين الجودة -->
   <div class="container hidden" id="appScreen">
     <div class="logo">✦ SAYED <span>QUALITY</span> ✦</div>
     <div class="subtitle" id="welcomeUser">أهلاً بك</div>
 
     <div class="devices">
-      <button class="device-btn active" onclick="selectDevice(this)">Apple</button>
-      <button class="device-btn" onclick="selectDevice(this)">Android</button>
-      <button class="device-btn" onclick="selectDevice(this)">PC</button>
+      <button class="opt-btn active" onclick="selectGroup(this, '.devices')">Apple</button>
+      <button class="opt-btn" onclick="selectGroup(this, '.devices')">Android</button>
+      <button class="opt-btn" onclick="selectGroup(this, '.devices')">PC</button>
     </div>
 
     <div class="upload-box" onclick="document.getElementById('videoFile').click()">
-      <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">اختر الفيديو من جوالك</div>
-      <div style="font-size:11px; color:#9ca3af;">MP4 أو MOV • تحسين الألوان والحدة تلقائياً</div>
+      <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">اختر الفيديو من جوالك</div>
+      <div style="font-size:11px; color:#9ca3af;">MP4 أو MOV • فلاتر ألعاب وحفظ مباشر</div>
       <input type="file" id="videoFile" accept="video/*" class="hidden" onchange="loadVideo(event)" />
     </div>
 
-    <video id="previewVideo" controls class="hidden"></video>
-    <button id="enhanceBtn" class="btn hidden" style="margin-top:12px;" onclick="enhanceQuality()">تطبيق فلتر الجودة العالية (HDR)</button>
-    <div class="status" id="statusText"></div>
+    <div id="editorSection" class="hidden">
+      <label style="text-align:right; margin-top:10px;">اختر فلتر الجودة:</label>
+      <div class="grid-btns" id="filterGroup">
+        <button class="opt-btn active" onclick="applyFilter(this, 'contrast(1.25) saturate(1.45) brightness(1.06)')">🎮 ألوان ببجي 4K</button>
+        <button class="opt-btn" onclick="applyFilter(this, 'contrast(1.22) saturate(1.28) brightness(1.04)')">🔥 HDR فائق الوضوح</button>
+        <button class="opt-btn" onclick="applyFilter(this, 'contrast(1.15) saturate(1.15) brightness(1.20)')">🌙 إضاءة ليلية واضحة</button>
+        <button class="opt-btn" onclick="applyFilter(this, 'contrast(1.32) saturate(1.10) brightness(0.98)')">🎬 تباين سينمائي</button>
+      </div>
+
+      <video id="previewVideo" controls playsinline></video>
+
+      <button class="btn btn-outline" id="compareBtn" onpointerdown="showOriginal(true)" onpointerup="showOriginal(false)" onpointerleave="showOriginal(false)">👁️ اضغط مطولاً لمشاهدة الفيديو الأصلي (قبل)</button>
+
+      <button id="exportBtn" class="btn btn-green" onclick="exportVideo()">معالجة وحفظ الفيديو على الجوال ⬇️</button>
+      <a id="downloadLink" class="btn" style="display:none; text-decoration:none; background:#2563eb;">اضغط هنا لتحميل الفيديو الجاهز ✅</a>
+      <div class="status" id="statusText"></div>
+    </div>
   </div>
 
+  <canvas id="processCanvas" class="hidden"></canvas>
+
   <script>
-    const VALID_CODES = ["SQ-2026-VIP", "SAYED-100", "FREE-TEST"];
+    // قائمة الأكواد (أضف أو احذف أي كود تريده هنا)
+    const VALID_CODES = [
+      "SQ-2026-VIP",
+      "SAYED-100",
+      "FREE-TEST",
+      "PUBG-PRO"
+    ];
+
+    let currentFilter = "contrast(1.25) saturate(1.45) brightness(1.06)";
 
     let hwid = localStorage.getItem("sq_hwid");
     if (!hwid) {
@@ -181,9 +165,21 @@
       }
     }
 
-    function selectDevice(btn) {
-      document.querySelectorAll(".device-btn").forEach(b => b.classList.remove("active"));
+    function selectGroup(btn, selector) {
+      document.querySelectorAll(selector + " .opt-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+    }
+
+    function applyFilter(btn, filterValue) {
+      selectGroup(btn, "#filterGroup");
+      currentFilter = filterValue;
+      document.getElementById("previewVideo").style.filter = currentFilter;
+      document.getElementById("statusText").innerText = "تم تطبيق الفلتر ✨";
+    }
+
+    function showOriginal(isOriginal) {
+      const video = document.getElementById("previewVideo");
+      video.style.filter = isOriginal ? "none" : currentFilter;
     }
 
     function loadVideo(event) {
@@ -191,15 +187,74 @@
       if (!file) return;
       const video = document.getElementById("previewVideo");
       video.src = URL.createObjectURL(file);
-      video.classList.remove("hidden");
-      document.getElementById("enhanceBtn").classList.remove("hidden");
-      document.getElementById("statusText").innerText = "";
+      video.style.filter = currentFilter;
+      document.getElementById("editorSection").classList.remove("hidden");
+      document.getElementById("downloadLink").style.display = "none";
+      document.getElementById("statusText").innerText = "اختر الفلتر المناسب ثم اضغط على زر الحفظ بالأسفل";
     }
 
-    function enhanceQuality() {
+    async function exportVideo() {
       const video = document.getElementById("previewVideo");
-      video.style.filter = "contrast(1.18) saturate(1.25) brightness(1.04)";
-      document.getElementById("statusText").innerText = "تم تطبيق تحسين الألوان والتباين (HDR) بنجاح ✨";
+      const canvas = document.getElementById("processCanvas");
+      const ctx = canvas.getContext("2d");
+      const exportBtn = document.getElementById("exportBtn");
+      const statusText = document.getElementById("statusText");
+      const downloadLink = document.getElementById("downloadLink");
+
+      if (!video.src) return;
+
+      exportBtn.disabled = true;
+      downloadLink.style.display = "none";
+      statusText.innerText = "⏳ جاري معالجة الفيديو... انتظر حتى ينتهي تشغيل المقطع.";
+
+      canvas.width = video.videoWidth || 720;
+      canvas.height = video.videoHeight || 1280;
+
+      video.currentTime = 0;
+      await video.play();
+
+      const canvasStream = canvas.captureStream(30);
+      let combinedStream = canvasStream;
+
+      try {
+        const videoStream = video.captureStream ? video.captureStream() : video.mozCaptureStream();
+        const audioTracks = videoStream.getAudioTracks();
+        if (audioTracks.length > 0) {
+          combinedStream = new MediaStream([...canvasStream.getVideoTracks(), ...audioTracks]);
+        }
+      } catch (e) {}
+
+      const recorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm' });
+      const chunks = [];
+
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        downloadLink.href = url;
+        downloadLink.download = "SAYED_QUALITY_" + Date.now() + ".webm";
+        downloadLink.style.display = "block";
+        exportBtn.disabled = false;
+        statusText.innerText = "✅ اكتملت المعالجة! اضغط على الزر الأزرق لحفظ الفيديو.";
+      };
+
+      recorder.start();
+
+      function drawFrame() {
+        if (video.paused || video.ended) {
+          if (recorder.state === "recording") recorder.stop();
+          return;
+        }
+        ctx.filter = currentFilter;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        requestAnimationFrame(drawFrame);
+      }
+
+      drawFrame();
+
+      video.onended = () => {
+        if (recorder.state === "recording") recorder.stop();
+      };
     }
   </script>
 </body>
