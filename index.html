@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAYED QUALITY 8K PRO ✦</title>
+  <title>SAYED QUALITY 8K STUDIO ✦</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0; background-color: #0d0d10; color: #ffffff;
       display: flex; justify-content: center; align-items: center;
-      min-height: 100vh; padding: 16px;
+      min-height: 100vh; padding: 14px;
     }
     .container {
       width: 100%; max-width: 450px; background: #16161b;
@@ -19,12 +19,12 @@
     .logo { font-size: 22px; font-weight: 800; letter-spacing: 1px; margin-bottom: 4px; }
     .logo span { color: #e11d48; }
     .subtitle { font-size: 13px; color: #9ca3af; margin-bottom: 16px; }
-    .input-group { text-align: right; margin-bottom: 14px; }
+    .input-group { text-align: right; margin-bottom: 12px; }
     label { display: block; font-size: 12px; color: #d1d5db; margin-bottom: 6px; font-weight: bold; }
     input[type="text"] {
-      width: 100%; padding: 12px 14px; background: #0d0d10;
+      width: 100%; padding: 11px 14px; background: #0d0d10;
       border: 1px solid #2e2e3a; border-radius: 12px; color: #fff;
-      font-size: 14px; text-align: center; outline: none;
+      font-size: 13.5px; text-align: center; outline: none;
     }
     input[type="text"]:focus { border-color: #e11d48; }
     .hwid-box {
@@ -32,18 +32,20 @@
       padding: 8px; border-radius: 8px; margin: 14px 0; word-break: break-all;
     }
     .btn {
-      width: 100%; padding: 14px; background: #be123c; color: #fff;
+      width: 100%; padding: 13px; background: #be123c; color: #fff;
       border: none; border-radius: 12px; font-size: 14px; font-weight: bold;
       cursor: pointer; transition: 0.2s; margin-top: 10px;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
     }
     .btn:hover { background: #e11d48; }
     .btn:disabled { background: #4b5563; cursor: not-allowed; }
     .btn-green { background: #059669; }
     .btn-green:hover { background: #10b981; }
     .btn-outline {
-      background: transparent; border: 1px solid #3f3f4e; color: #d1d5db;
-      padding: 10px; font-size: 12px;
+      background: #111116; border: 1px solid #3f3f4e; color: #e5e7eb;
+      padding: 11px; font-size: 12.5px;
     }
+    .btn-outline:active { background: #be123c; border-color: #be123c; }
     .hidden { display: none; }
     .grid-btns {
       display: grid; grid-template-columns: repeat(2, 1fr);
@@ -54,6 +56,7 @@
       flex: 1; padding: 10px 6px; background: #0d0d10;
       border: 1px solid #2e2e3a; color: #9ca3af;
       border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 12px;
+      -webkit-user-select: none; user-select: none;
     }
     .opt-btn.active {
       background: rgba(190, 18, 60, 0.22);
@@ -61,26 +64,38 @@
     }
     .upload-box {
       border: 2px dashed #3f3f4e; border-radius: 16px;
-      padding: 18px 14px; margin: 10px 0; cursor: pointer; background: #111116;
+      padding: 16px 14px; margin: 10px 0; cursor: pointer; background: #111116;
     }
     .upload-box:hover { border-color: #be123c; }
-    video { width: 100%; border-radius: 12px; margin-top: 8px; background: #000; max-height: 260px; }
+    .sliders-box {
+      background: #111116; border: 1px solid #262630;
+      border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    .slider-row { margin-bottom: 8px; text-align: right; }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-header { display: flex; justify-content: space-between; font-size: 11.5px; color: #d1d5db; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: #e11d48; cursor: pointer; }
+    .video-wrapper { position: relative; margin-top: 8px; }
+    video { width: 100%; border-radius: 12px; background: #000; max-height: 260px; display: block; }
+    .watermark-preview {
+      position: absolute; bottom: 14px; left: 14px;
+      color: rgba(255, 255, 255, 0.65); font-weight: 800; font-size: 13px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8); pointer-events: none;
+    }
     .status { font-size: 13px; color: #34d399; margin-top: 10px; line-height: 1.5; }
   </style>
 </head>
 <body>
 
-  <!-- مصفوفات حدة نظيفة ومتوازنة بدون سواد -->
+  <!-- مصفوفات حدة نظيفة ومتوازنة -->
   <svg style="position:absolute; width:0; height:0;" aria-hidden="true">
     <defs>
-      <!-- حدة 4K ناعمة -->
       <filter id="sharpen4k">
         <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="
           0 -0.25 0
          -0.25 2.0 -0.25
           0 -0.25 0"/>
       </filter>
-      <!-- حدة 8K نظيفة ومتناسقة -->
       <filter id="sharpen8k">
         <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="
           0 -0.45 0
@@ -92,7 +107,7 @@
 
   <!-- شاشة التفعيل -->
   <div class="container" id="loginScreen">
-    <div class="logo">✦ SAYED <span>8K PRO</span> ✦</div>
+    <div class="logo">✦ SAYED <span>8K STUDIO</span> ✦</div>
     <div class="subtitle">أدخل كود التفعيل للمتابعة</div>
 
     <div class="input-group">
@@ -111,9 +126,9 @@
     <p id="errorMsg" style="color:#f43f5e; font-size:12px; margin-top:10px;"></p>
   </div>
 
-  <!-- شاشة تحسين الجودة المتناسقة -->
+  <!-- شاشة الاستوديو المتكاملة -->
   <div class="container hidden" id="appScreen">
-    <div class="logo">✦ SAYED <span>8K PRO</span> ✦</div>
+    <div class="logo">✦ SAYED <span>8K STUDIO</span> ✦</div>
     <div class="subtitle" id="welcomeUser">أهلاً بك</div>
 
     <div class="row-btns" id="deviceGroup">
@@ -124,7 +139,7 @@
 
     <div class="upload-box" onclick="document.getElementById('videoFile').click()">
       <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">اختر الفيديو من جوالك</div>
-      <div style="font-size:11px; color:#9ca3af;">MP4 أو MOV • جودة 8K متناسقة وسلاسة 60 FPS</div>
+      <div style="font-size:11px; color:#9ca3af;">MP4 أو MOV • تصدير MP4 بجودة 8K وسلاسة 60 FPS</div>
       <input type="file" id="videoFile" accept="video/*" class="hidden" onchange="loadVideo(event)" />
     </div>
 
@@ -136,26 +151,55 @@
         <button class="opt-btn" onclick="applySharp(this, '', 1.0)">📷 بدون حدة</button>
       </div>
 
-      <label style="text-align:right;">2. توازن الألوان والإضاءة:</label>
+      <label style="text-align:right;">2. قوالب الألوان الجاهزة:</label>
       <div class="grid-btns" id="filterGroup">
-        <button class="opt-btn active" onclick="applyColor(this, 'contrast(1.08) saturate(1.22) brightness(1.06)')">🎮 ببجي متناسق 8K</button>
-        <button class="opt-btn" onclick="applyColor(this, 'contrast(1.06) saturate(1.15) brightness(1.08)')">🔥 HDR طبيعي صافي</button>
-        <button class="opt-btn" onclick="applyColor(this, 'contrast(1.04) saturate(1.12) brightness(1.16)')">🌙 تفتيح الظلال</button>
-        <button class="opt-btn" onclick="applyColor(this, 'contrast(1.12) saturate(1.08) brightness(1.03)')">🎬 سينمائي متوازن</button>
+        <button class="opt-btn active" onclick="setPresetColors(this, 108, 122, 106)">🎮 ببجي متناسق 8K</button>
+        <button class="opt-btn" onclick="setPresetColors(this, 106, 115, 108)">🔥 HDR طبيعي صافي</button>
+        <button class="opt-btn" onclick="setPresetColors(this, 104, 112, 116)">🌙 تفتيح الظلال</button>
+        <button class="opt-btn" onclick="setPresetColors(this, 112, 108, 103)">🎬 سينمائي متوازن</button>
       </div>
 
-      <label style="text-align:right;">3. ملف السلاسة (60 FPS):</label>
+      <label style="text-align:right;">3. التحكم اليدوي الدقيق (Sliders):</label>
+      <div class="sliders-box">
+        <div class="slider-row">
+          <div class="slider-header"><span>تشبع الألوان (Saturation)</span><span id="satVal">122%</span></div>
+          <input type="range" id="satRange" min="80" max="160" value="122" oninput="onSliderChange()" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-header"><span>التباين (Contrast)</span><span id="conVal">108%</span></div>
+          <input type="range" id="conRange" min="85" max="135" value="108" oninput="onSliderChange()" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-header"><span>الإضاءة (Brightness)</span><span id="briVal">106%</span></div>
+          <input type="range" id="briRange" min="85" max="130" value="106" oninput="onSliderChange()" />
+        </div>
+      </div>
+
+      <label style="text-align:right;">4. ملف السلاسة (60 FPS):</label>
       <div class="row-btns" id="smoothGroup">
         <button class="opt-btn active" onclick="applySmooth(this, 60, 1.0, false)">⚡ سلاسة 60 FPS</button>
         <button class="opt-btn" onclick="applySmooth(this, 60, 0.75, true)">🌊 حركة ناعمة (Slow)</button>
         <button class="opt-btn" onclick="applySmooth(this, 60, 1.25, false)">🚀 سرعة 1.25x</button>
       </div>
 
-      <video id="previewVideo" controls playsinline></video>
+      <div class="input-group">
+        <label>5. علامة مائية لحفظ حقوقك (اختياري):</label>
+        <input type="text" id="watermarkInput" placeholder="اكتب اسمك أو شعارك ليظهر على الفيديو" oninput="updateWatermark()" />
+      </div>
 
-      <button class="btn btn-outline" id="compareBtn" onpointerdown="showOriginal(true)" onpointerup="showOriginal(false)" onpointerleave="showOriginal(false)">👁️ اضغط مطولاً لمشاهدة الفيديو الأصلي (قبل)</button>
+      <div class="video-wrapper">
+        <video id="previewVideo" controls playsinline></video>
+        <div id="watermarkOverlay" class="watermark-preview"></div>
+      </div>
 
-      <button id="exportBtn" class="btn btn-green" onclick="exportVideo()">معالجة وحفظ الفيديو بجودة 8K ⬇️</button>
+      <button class="btn btn-outline" id="compareBtn"
+        oncontextmenu="return false;"
+        onpointerdown="showOriginal(true)"
+        onpointerup="showOriginal(false)"
+        onpointerleave="showOriginal(false)"
+        onpointercancel="showOriginal(false)">👁️ اضغط مطولاً لمشاهدة الفيديو الأصلي (قبل)</button>
+
+      <button id="exportBtn" class="btn btn-green" onclick="exportVideo()">معالجة وحفظ الفيديو بصيغة MP4 ⬇️</button>
       <a id="downloadLink" class="btn" style="display:none; text-decoration:none; background:#2563eb;">اضغط هنا لتحميل الفيديو الجاهز ✅</a>
       <div class="status" id="statusText"></div>
     </div>
@@ -173,7 +217,9 @@
     ];
 
     let currentSharp = "url(#sharpen8k)";
-    let currentColor = "contrast(1.08) saturate(1.22) brightness(1.06)";
+    let contrastVal = 108;
+    let saturateVal = 122;
+    let brightnessVal = 106;
     let resolutionScale = 1.35;
     let targetFPS = 60;
     let playbackRate = 1.0;
@@ -187,13 +233,19 @@
     document.getElementById("hwidDisplay").innerText = "HWID: " + hwid;
 
     function getCombinedFilter() {
-      return (currentSharp ? currentSharp + " " : "") + currentColor;
+      const colorPart = `contrast(${contrastVal}%) saturate(${saturateVal}%) brightness(${brightnessVal}%)`;
+      return (currentSharp ? currentSharp + " " : "") + colorPart;
     }
 
     function updatePreview() {
       const video = document.getElementById("previewVideo");
       video.style.filter = getCombinedFilter();
       video.playbackRate = playbackRate;
+    }
+
+    function updateWatermark() {
+      const txt = document.getElementById("watermarkInput").value.trim();
+      document.getElementById("watermarkOverlay").innerText = txt;
     }
 
     function activateApp() {
@@ -208,7 +260,7 @@
       if (VALID_CODES.includes(code)) {
         document.getElementById("loginScreen").classList.add("hidden");
         document.getElementById("appScreen").classList.remove("hidden");
-        document.getElementById("welcomeUser").innerText = "مرحباً " + user + " • نسخة 8K المتناسقة ✅";
+        document.getElementById("welcomeUser").innerText = "مرحباً " + user + " • استوديو 8K مفعل ✅";
       } else {
         err.innerText = "كود التفعيل غير صحيح!";
       }
@@ -227,11 +279,35 @@
       document.getElementById("statusText").innerText = "تم تفعيل: " + btn.innerText;
     }
 
-    function applyColor(btn, colorValue) {
+    function setPresetColors(btn, con, sat, bri) {
       selectGroup(btn, "#filterGroup");
-      currentColor = colorValue;
+      contrastVal = con;
+      saturateVal = sat;
+      brightnessVal = bri;
+
+      document.getElementById("conRange").value = con;
+      document.getElementById("satRange").value = sat;
+      document.getElementById("briRange").value = bri;
+
+      document.getElementById("conVal").innerText = con + "%";
+      document.getElementById("satVal").innerText = sat + "%";
+      document.getElementById("briVal").innerText = bri + "%";
+
       updatePreview();
-      document.getElementById("statusText").innerText = "تم ضبط توازن الألوان ✨";
+      document.getElementById("statusText").innerText = "تم تطبيق القالب ✨";
+    }
+
+    function onSliderChange() {
+      contrastVal = document.getElementById("conRange").value;
+      saturateVal = document.getElementById("satRange").value;
+      brightnessVal = document.getElementById("briRange").value;
+
+      document.getElementById("conVal").innerText = contrastVal + "%";
+      document.getElementById("satVal").innerText = saturateVal + "%";
+      document.getElementById("briVal").innerText = brightnessVal + "%";
+
+      document.querySelectorAll("#filterGroup .opt-btn").forEach(b => b.classList.remove("active"));
+      updatePreview();
     }
 
     function applySmooth(btn, fps, speed, blurEffect) {
@@ -257,7 +333,7 @@
       updatePreview();
       document.getElementById("editorSection").classList.remove("hidden");
       document.getElementById("downloadLink").style.display = "none";
-      document.getElementById("statusText").innerText = "تم تطبيق الجودة المتناسقة والحدة النظيفة ✅";
+      document.getElementById("statusText").innerText = "جاهز للتعديل والحفظ بصيغة MP4 ✅";
     }
 
     async function exportVideo() {
@@ -267,6 +343,7 @@
       const exportBtn = document.getElementById("exportBtn");
       const statusText = document.getElementById("statusText");
       const downloadLink = document.getElementById("downloadLink");
+      const watermarkText = document.getElementById("watermarkInput").value.trim();
 
       if (!video.src) return;
 
@@ -293,23 +370,41 @@
         }
       } catch (e) {}
 
-      let options = { mimeType: 'video/webm', videoBitsPerSecond: 12000000 };
-      if (!MediaRecorder.isTypeSupported(options.mimeType)) {
-        options = { videoBitsPerSecond: 12000000 };
+      // اختيار أفضل صيغة MP4 مدعومة في المتصفح
+      const mimeCandidates = [
+        'video/mp4;codecs=avc1',
+        'video/mp4',
+        'video/webm;codecs=vp9',
+        'video/webm'
+      ];
+      let chosenMime = '';
+      for (const m of mimeCandidates) {
+        if (MediaRecorder.isTypeSupported(m)) {
+          chosenMime = m;
+          break;
+        }
       }
+
+      const options = chosenMime
+        ? { mimeType: chosenMime, videoBitsPerSecond: 12000000 }
+        : { videoBitsPerSecond: 12000000 };
 
       const recorder = new MediaRecorder(combinedStream, options);
       const chunks = [];
 
       recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
       recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: 'video/webm' });
+        const isMp4 = chosenMime.includes('mp4');
+        const blobType = isMp4 ? 'video/mp4' : 'video/webm';
+        const ext = isMp4 ? 'mp4' : 'webm';
+
+        const blob = new Blob(chunks, { type: blobType });
         const url = URL.createObjectURL(blob);
         downloadLink.href = url;
-        downloadLink.download = "SAYED_8K_CLEAN_" + Date.now() + ".webm";
+        downloadLink.download = `SAYED_8K_${Date.now()}.${ext}`;
         downloadLink.style.display = "block";
         exportBtn.disabled = false;
-        statusText.innerText = "✅ اكتملت المعالجة بجودة نظيفة! اضغط على الزر الأزرق لحفظ الفيديو.";
+        statusText.innerText = "✅ اكتملت المعالجة بنجاح! اضغط على الزر الأزرق لحفظ الفيديو.";
       };
 
       recorder.start();
@@ -325,6 +420,19 @@
         ctx.filter = getCombinedFilter();
         ctx.globalAlpha = motionBlur ? 0.85 : 1.0;
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        // رسم العلامة المائية إن وجدت
+        if (watermarkText) {
+          ctx.filter = "none";
+          ctx.globalAlpha = 0.7;
+          const fontSize = Math.max(18, Math.round(canvas.width * 0.032));
+          ctx.font = `bold ${fontSize}px system-ui, sans-serif`;
+          ctx.fillStyle = "#ffffff";
+          ctx.shadowColor = "rgba(0,0,0,0.85)";
+          ctx.shadowBlur = 6;
+          ctx.fillText(watermarkText, 24, canvas.height - 24);
+        }
+
         requestAnimationFrame(drawFrame);
       }
 
